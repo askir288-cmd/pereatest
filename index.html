@@ -54,7 +54,6 @@
     button:hover { background: #16a34a; }
     button:disabled { background: #555; cursor: not-allowed; }
     #status { margin-top: 16px; text-align: center; font-weight: bold; font-size: 16px; }
-    /* Скрытая ловушка для спам-ботов */
     .hp-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
   </style>
 </head>
@@ -69,7 +68,6 @@
     <div class="timer" id="timer">Осталось времени: 30:00</div>
 
     <form id="quizForm">
-      <!-- Ловушка для ботов -->
       <div class="hp-field" aria-hidden="true">
         <input type="text" id="website_url" tabindex="-1" autocomplete="off" />
       </div>
@@ -90,51 +88,51 @@
 
       <div class="q-block">
         <div class="q-title">2. Игрок специально переехал другого игрока на транспорте. Какое это нарушение?</div>
-        <label class="opt"><input type="radio" name="q2" value="0" required> ДМ</label>
-        <label class="opt"><input type="radio" name="q2" value="1"> ДБ (убийство/наезд транспортом)</label>
-        <label class="opt"><input type="radio" name="q2" value="0"> СК</label>
+        <label class="opt"><input type="radio" name="q2" value="0" required> ДМ (убийство или нанесение урона без причины)</label>
+        <label class="opt"><input type="radio" name="q2" value="1"> ДБ (убийство или наезд с помощью транспорта)</label>
+        <label class="opt"><input type="radio" name="q2" value="0"> СК (убийство игрока при появлении на спавне)</label>
       </div>
 
       <div class="q-block">
         <div class="q-title">3. Полицейский застрелил своего же напарника из полиции. Что это?</div>
-        <label class="opt"><input type="radio" name="q3" value="1" required> ТК (убийство своих)</label>
-        <label class="opt"><input type="radio" name="q3" value="0"> РК</label>
-        <label class="opt"><input type="radio" name="q3" value="0"> ПГ</label>
+        <label class="opt"><input type="radio" name="q3" value="1" required> ТК (убийство или нанесение урона союзникам)</label>
+        <label class="opt"><input type="radio" name="q3" value="0"> РК (возвращение на место смерти с целью мести)</label>
+        <label class="opt"><input type="radio" name="q3" value="0"> ПГ (преувеличение физических возможностей персонажа)</label>
       </div>
 
       <div class="q-block">
         <div class="q-title">4. Игрок стоит прямо на спавне и сразу бьёт всех, кто заходит в игру или возрождается. Как это называется?</div>
-        <label class="opt"><input type="radio" name="q4" value="0" required> МГ</label>
-        <label class="opt"><input type="radio" name="q4" value="1"> СК (убийство на спавне)</label>
-        <label class="opt"><input type="radio" name="q4" value="0"> ЗЗ</label>
+        <label class="opt"><input type="radio" name="q4" value="0" required> МГ (использование информации из реального мира)</label>
+        <label class="opt"><input type="radio" name="q4" value="1"> СК (убийство или нанесение урона на спавне)</label>
+        <label class="opt"><input type="radio" name="q4" value="0"> ЗЗ (нанесение урона в безопасной зелёной зоне)</label>
       </div>
 
       <div class="q-block">
         <div class="q-title">5. Игрок написал в обычный игровой чат: «Меня мама кушать зовёт, да и у меня вообще Майнкрафт завис». Что он нарушил?</div>
-        <label class="opt"><input type="radio" name="q5" value="0" required> ПГ</label>
-        <label class="opt"><input type="radio" name="q5" value="1"> МГ (слова из реальной жизни в игровом чате)</label>
-        <label class="opt"><input type="radio" name="q5" value="0"> ДБ</label>
+        <label class="opt"><input type="radio" name="q5" value="0" required> ПГ (изображение из себя бесстрашного супергероя)</label>
+        <label class="opt"><input type="radio" name="q5" value="1"> МГ (использование информации из реального мира в игровом чате)</label>
+        <label class="opt"><input type="radio" name="q5" value="0"> ДБ (намеренный наезд или убийство транспортом)</label>
       </div>
 
       <div class="q-block">
         <div class="q-title">6. На игрока наставили оружие трое вооружённых бандитов, а он с голыми кулаками полез на всех троих драться. Что это?</div>
-        <label class="opt"><input type="radio" name="q6" value="1" required> ПГ (строить из себя бессмертного супергероя)</label>
-        <label class="opt"><input type="radio" name="q6" value="0"> ТК</label>
-        <label class="opt"><input type="radio" name="q6" value="0"> РК</label>
+        <label class="opt"><input type="radio" name="q6" value="1" required> ПГ (преувеличение возможностей персонажа, отсутствие страха за жизнь)</label>
+        <label class="opt"><input type="radio" name="q6" value="0"> ТК (нанесение урона или убийство членов своей фракции)</label>
+        <label class="opt"><input type="radio" name="q6" value="0"> РК (намеренное возвращение на место своей гибели)</label>
       </div>
 
       <div class="q-block">
         <div class="q-title">7. Игрока убили, он возродился и сразу прибежал обратно на то же место, чтобы отомстить убийце. Какое правило нарушено?</div>
-        <label class="opt"><input type="radio" name="q7" value="0" required> ДМ</label>
-        <label class="opt"><input type="radio" name="q7" value="1"> РК (возвращение на место смерти ради мести)</label>
-        <label class="opt"><input type="radio" name="q7" value="0"> СК</label>
+        <label class="opt"><input type="radio" name="q7" value="0" required> ДМ (убийство или драка без веской игровой причины)</label>
+        <label class="opt"><input type="radio" name="q7" value="1"> РК (возвращение на место смерти ради мести убийце)</label>
+        <label class="opt"><input type="radio" name="q7" value="0"> СК (нападение на игроков в точке их возрождения)</label>
       </div>
 
       <div class="q-block">
         <div class="q-title">8. Полиция начала надевать наручники на нарушителя, а он просто вышел из игры, чтобы не сесть в тюрьму. Что это?</div>
-        <label class="opt"><input type="radio" name="q8" value="1" required> Уход от РП / Офф от ареста</label>
-        <label class="opt"><input type="radio" name="q8" value="0"> МГ</label>
-        <label class="opt"><input type="radio" name="q8" value="0"> ЗЗ</label>
+        <label class="opt"><input type="radio" name="q8" value="1" required> Уход от РП / Офф от ареста (выход из игры во время задержания)</label>
+        <label class="opt"><input type="radio" name="q8" value="0"> МГ (перенос информации из реальной жизни в игровой процесс)</label>
+        <label class="opt"><input type="radio" name="q8" value="0"> ЗЗ (провокация или драка на территории мирной зоны)</label>
       </div>
 
       <h2>Часть 2. Команды Майнкрафта</h2>
@@ -231,12 +229,10 @@
       e.preventDefault();
       if (isSubmitting) return;
 
-      // 1. Проверка ловушки для ботов (Honeypot)
       if (document.getElementById("website_url").value !== "") {
         return;
       }
 
-      // 2. Защита от слишком быстрого прокликивания (минимум 45 секунд)
       const secondsSpent = Math.floor((Date.now() - startTime) / 1000);
       if (secondsSpent < 45) {
         statusDiv.style.color = "#f87171";
@@ -244,7 +240,6 @@
         return;
       }
 
-      // 3. Проверка кулдауна между попытками (30 секунд)
       const lastAttempt = Number(localStorage.getItem("rp_retest_cooldown") || 0);
       if (Date.now() - lastAttempt < 30000) {
         statusDiv.style.color = "#f87171";
@@ -257,7 +252,6 @@
       const a14 = document.getElementById("a14").value.trim();
       const a15 = document.getElementById("a15").value.trim();
 
-      // 4. Проверка, что ответы не состоят из одних пробелов или пары букв
       if (nick.length < 3 || a13.length < 10 || a14.length < 10 || a15.length < 10) {
         statusDiv.style.color = "#f87171";
         statusDiv.textContent = "Напиши более подробные ответы на вопросы 13–15 (минимум 10 символов).";
@@ -281,7 +275,7 @@
 
       const payload = {
         username: "Бот Переаттестации",
-        allowed_mentions: { parse: [] }, // Блокировка спама тегами @everyone / @here
+        allowed_mentions: { parse: [] },
         embeds: [{
           title: `Новая заявка: ${nick}`,
           color: score >= 9 ? 3066993 : 15158332,
