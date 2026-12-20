@@ -54,6 +54,8 @@
     button:hover { background: #16a34a; }
     button:disabled { background: #555; cursor: not-allowed; }
     #status { margin-top: 16px; text-align: center; font-weight: bold; font-size: 16px; }
+    /* Скрытая ловушка для спам-ботов */
+    .hp-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -61,15 +63,20 @@
     <h1>Переаттестация администрации</h1>
     <div class="info">
       Для прохождения нужно набрать <b>минимум 9 из 12 баллов</b> в тесте и честно ответить на 3 вопроса в конце.<br>
-      На прохождение даётся <b>15 минут</b>. Повторная отправка заблокирована.
+      На прохождение даётся <b>30 минут</b>. Повторная отправка заблокирована.
     </div>
 
-    <div class="timer" id="timer">Осталось времени: 15:00</div>
+    <div class="timer" id="timer">Осталось времени: 30:00</div>
 
     <form id="quizForm">
+      <!-- Ловушка для ботов -->
+      <div class="hp-field" aria-hidden="true">
+        <input type="text" id="website_url" tabindex="-1" autocomplete="off" />
+      </div>
+
       <div class="q-block">
         <div class="q-title">Твой ник в Minecraft и Discord: *</div>
-        <input type="text" id="nickname" required placeholder="Например: Steve / steve#1234" />
+        <input type="text" id="nickname" required minlength="3" maxlength="50" placeholder="Например: Steve / steve#1234" />
       </div>
 
       <h2>Часть 1. Лёгкие РП-термины</h2>
@@ -164,17 +171,17 @@
 
       <div class="q-block">
         <div class="q-title">13. Возникало ли у вас когда-нибудь желание причинить кому-то вред или «убить» человека в реальной жизни из-за злости? Как вы обычно справляетесь с гневом? *</div>
-        <textarea id="a13" required placeholder="Напиши развёрнутый ответ..."></textarea>
+        <textarea id="a13" required minlength="10" placeholder="Напиши развёрнутый ответ..."></textarea>
       </div>
 
       <div class="q-block">
         <div class="q-title">14. Игрок в голосовом чате матерится, оскорбляет вас и выводит на эмоции. Что вы сделаете по шагам? *</div>
-        <textarea id="a14" required placeholder="Напиши развёрнутый ответ..."></textarea>
+        <textarea id="a14" required minlength="10" placeholder="Напиши развёрнутый ответ..."></textarea>
       </div>
 
       <div class="q-block">
         <div class="q-title">15. Ваш лучший друг на сервере начал нарушать правила (например, делать ДМ или использовать читы). Ваши действия? *</div>
-        <textarea id="a15" required placeholder="Напиши развёрнутый ответ..."></textarea>
+        <textarea id="a15" required minlength="10" placeholder="Напиши развёрнутый ответ..."></textarea>
       </div>
 
       <button type="submit" id="submitBtn">Отправить ответы</button>
@@ -183,12 +190,15 @@
   </div>
 
   <script>
-    const WEBHOOK_URL = "https://discord.com/api/webhooks/1584107043013533756/hKTR_k43848rZRlylphjBHr0bGpXaa-DkfLX3P-uVtQHaOIoPW2fu7g92zzOwkm9BgnA";
+    // ВСТАВЬ СЮДА НОВЫЙ ВЕБХУК ПОСЛЕ ПЕРЕСОЗДАНИЯ В DISCORD
+    const WEBHOOK_URL = "https://discord.com";
 
     const form = document.getElementById("quizForm");
     const submitBtn = document.getElementById("submitBtn");
     const statusDiv = document.getElementById("status");
     const timerDiv = document.getElementById("timer");
+    const startTime = Date.now();
+    let isSubmitting = false;
 
     if (localStorage.getItem("rp_retest_done") === "true") {
       form.style.display = "none";
@@ -197,7 +207,7 @@
       statusDiv.textContent = "Ты уже отправил ответы на переаттестацию. Ожидай проверки!";
     }
 
-    let timeLeft = 15 * 60;
+    let timeLeft = 30 * 60;
     const timerInterval = setInterval(() => {
       if (localStorage.getItem("rp_retest_done") === "true") {
         clearInterval(timerInterval);
@@ -219,8 +229,45 @@
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (isSubmitting) return;
+
+      // 1. Проверка ловушки для ботов (Honeypot)
+      if (document.getElementById("website_url").value !== "") {
+        return;
+      }
+
+      // 2. Защита от слишком быстрого прокликивания (минимум 45 секунд)
+      const secondsSpent = Math.floor((Date.now() - startTime) / 1000);
+      if (secondsSpent < 45) {
+        statusDiv.style.color = "#f87171";
+        statusDiv.textContent = "Слишком быстрая отправка! Внимательно прочитай вопросы перед ответом.";
+        return;
+      }
+
+      // 3. Проверка кулдауна между попытками (30 секунд)
+      const lastAttempt = Number(localStorage.getItem("rp_retest_cooldown") || 0);
+      if (Date.now() - lastAttempt < 30000) {
+        statusDiv.style.color = "#f87171";
+        statusDiv.textContent = "Подожди 30 секунд перед повторной попыткой отправки.";
+        return;
+      }
+
+      const nick = document.getElementById("nickname").value.trim();
+      const a13 = document.getElementById("a13").value.trim();
+      const a14 = document.getElementById("a14").value.trim();
+      const a15 = document.getElementById("a15").value.trim();
+
+      // 4. Проверка, что ответы не состоят из одних пробелов или пары букв
+      if (nick.length < 3 || a13.length < 10 || a14.length < 10 || a15.length < 10) {
+        statusDiv.style.color = "#f87171";
+        statusDiv.textContent = "Напиши более подробные ответы на вопросы 13–15 (минимум 10 символов).";
+        return;
+      }
+
+      isSubmitting = true;
       submitBtn.disabled = true;
       submitBtn.textContent = "Отправка...";
+      localStorage.setItem("rp_retest_cooldown", String(Date.now()));
 
       let score = 0;
       for (let i = 1; i <= 12; i++) {
@@ -228,19 +275,19 @@
         if (selected) score += Number(selected.value);
       }
 
-      const nick = document.getElementById("nickname").value.trim();
-      const a13 = document.getElementById("a13").value.trim();
-      const a14 = document.getElementById("a14").value.trim();
-      const a15 = document.getElementById("a15").value.trim();
       const passed = score >= 9 ? "✅ СДАЛ ТЕОРИЮ" : "❌ НЕ СДАЛ ТЕОРИЮ";
+      const minSpent = Math.floor(secondsSpent / 60);
+      const secSpent = secondsSpent % 60;
 
       const payload = {
         username: "Бот Переаттестации",
+        allowed_mentions: { parse: [] }, // Блокировка спама тегами @everyone / @here
         embeds: [{
           title: `Новая заявка: ${nick}`,
           color: score >= 9 ? 3066993 : 15158332,
           fields: [
-            { name: "Баллы за тест", value: `**${score} / 12** (${passed})`, inline: false },
+            { name: "Баллы за тест", value: `**${score} / 12** (${passed})`, inline: true },
+            { name: "Время прохождения", value: `${minSpent} мин. ${secSpent} сек.`, inline: true },
             { name: "13. Про злость и самоконтроль", value: a13.slice(0, 1000) || "—" },
             { name: "14. Оскорбления в войсе", value: a14.slice(0, 1000) || "—" },
             { name: "15. Нарушение от друга", value: a15.slice(0, 1000) || "—" }
@@ -267,6 +314,7 @@
           throw new Error("Ошибка вебхука");
         }
       } catch (err) {
+        isSubmitting = false;
         submitBtn.disabled = false;
         submitBtn.textContent = "Отправить ответы";
         statusDiv.style.color = "#f87171";
