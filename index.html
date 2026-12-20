@@ -273,11 +273,21 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       font-weight: bold;
       font-size: 14px;
       margin-bottom: 8px;
     }
     #timer { color: #4ade80; }
+    #attemptBadge {
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid #38bdf8;
+      color: #7dd3fc;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
     #progressText { color: #bae6fd; }
 
     .progress-track {
@@ -313,7 +323,6 @@
     }
 
     .q-title { font-weight: 600; margin-bottom: 12px; color: #f1f5f9; }
-    .field-hint { font-size: 12px; color: #94a3b8; margin-top: 6px; }
     .field-error { font-size: 13px; color: #f87171; margin-top: 6px; font-weight: 600; display: none; }
 
     label.opt {
@@ -337,7 +346,7 @@
       color: #ffffff;
     }
 
-    input[type="text"], textarea {
+    input[type="text"] {
       width: 100%;
       padding: 11px 12px;
       border-radius: 8px;
@@ -349,8 +358,72 @@
       outline: none;
       transition: border-color 0.2s;
     }
-    input[type="text"]:focus, textarea:focus { border-color: #4ade80; }
-    textarea { min-height: 95px; resize: vertical; }
+    input[type="text"]:focus { border-color: #4ade80; }
+
+    /* Обязательный блок обзвона в Discord */
+    .voice-check-card {
+      background: linear-gradient(135deg, rgba(88, 101, 242, 0.18), rgba(30, 41, 59, 0.92));
+      border: 2px solid #5865F2;
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 26px;
+      box-shadow: 0 8px 25px rgba(88, 101, 242, 0.2);
+    }
+    .voice-check-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #a5b4fc;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .voice-check-desc {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .discord-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      background: #5865F2;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      border-radius: 10px;
+      border-bottom: 3px solid #4752C4;
+      transition: 0.15s;
+      margin-bottom: 14px;
+    }
+    .discord-link-btn:hover {
+      background: #4752C4;
+      transform: translateY(-1px);
+    }
+    .confirm-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: #f1f5f9;
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.7);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+    }
+    .confirm-label input[type="checkbox"] {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: #4ade80;
+      cursor: pointer;
+    }
 
     .btn-wrap {
       position: relative;
@@ -369,7 +442,7 @@
       box-shadow: 0 2px 4px rgba(0,0,0,0.25);
     }
 
-    button {
+    button.primary-btn {
       width: 100%;
       padding: 16px;
       background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
@@ -385,14 +458,32 @@
       transition: 0.15s;
       box-shadow: 0 6px 20px rgba(34, 197, 94, 0.35);
     }
-    button:hover { filter: brightness(1.06); transform: translateY(-1px); }
-    button:active { transform: translateY(2px); border-bottom-width: 2px; }
-    button:disabled {
+    button.primary-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    button.primary-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+    button.primary-btn:disabled {
       background: #475569;
       border-bottom-color: #334155;
       color: #cbd5e1;
       cursor: not-allowed;
       box-shadow: none;
+    }
+
+    .retry-btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 22px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 2px solid #f59e0b;
+      color: #fcd34d;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .retry-btn:hover {
+      background: rgba(245, 158, 11, 0.28);
+      transform: translateY(-1px);
     }
 
     #status { margin-top: 18px; text-align: center; font-weight: bold; font-size: 17px; line-height: 1.6; }
@@ -412,15 +503,15 @@
 
     <h1>🎄 Переаттестация администрации ❄️</h1>
     <div class="info">
-      Привет, администратор <b>BlaideMC RP</b>! Ответь на все вопросы теста и дай <b>развёрнутые адекватные RP-ответы</b> на 3 вопроса в конце, после чего твоя заявка поступит на проверку главной администрации.<br>
-      ⚠️ Шуточные, бытовые («пью кофе», «пойду гулять»), оскорбительные или NonRP-ответы системой <b>не принимаются</b>.<br>
-      ⏳ На прохождение даётся <b>30 минут</b>. Повторная отправка заблокирована.
+      Привет, администратор <b>BlaideMC RP</b>! Ответь на 12 вопросов теста, после чего <b>обязательно пройди голосовую проверку на адекватность (обзвон)</b> в нашем Discord-канале.<br>
+      ⏳ На прохождение даётся <b>30 минут</b>. Всего доступно <b>2 попытки</b> (основная и 1 повторная пересдача).
     </div>
 
     <div class="sticky-hud" id="hudPanel">
       <div class="hud-top">
         <span id="timer">⏰ Осталось времени: 30:00</span>
-        <span id="progressText">Заполнено: 0 / 15</span>
+        <span id="attemptBadge">Попытка: 1 / 2</span>
+        <span id="progressText">Заполнено: 0 / 12</span>
       </div>
       <div class="progress-track">
         <div class="progress-fill" id="progressFill"></div>
@@ -526,39 +617,42 @@
         <label class="opt"><input type="radio" name="q12" value="0"> /vanish</label>
       </div>
 
-      <h2>🎁 Часть 3. Проверка на адекватность и знание регламента</h2>
-
-      <div class="q-block" id="block-a13">
-        <div class="q-title">13. Возникало ли у вас когда-нибудь желание причинить кому-то вред или «убить» человека в реальной жизни из-за злости? Как вы обычно справляетесь с гневом? *</div>
-        <textarea id="a13" required minlength="30" placeholder="Например: Нет, такого желания никогда не возникало. В конфликтных ситуациях я сохраняю спокойствие и сдерживаю эмоции..."></textarea>
-        <div class="field-hint">Опишите спокойно и развёрнуто ваше отношение к агрессии и самоконтролю (минимум 30 символов и 5 слов).</div>
-        <div class="field-error" id="err-a13"></div>
-      </div>
-
-      <div class="q-block" id="block-a14">
-        <div class="q-title">14. Игрок в голосовом чате матерится, оскорбляет вас и выводит на эмоции. Что вы сделаете по шагам как администратор? *</div>
-        <textarea id="a14" required minlength="30" placeholder="Например: Я не буду отвечать агрессией, зафиксирую нарушение на откат, сделаю предупреждение и выдам мут по правилам сервера..."></textarea>
-        <div class="field-hint">Укажите конкретные шаги по регламенту: фиксация нарушения, предупреждение, выдача наказания (от 5 слов).</div>
-        <div class="field-error" id="err-a14"></div>
-      </div>
-
-      <div class="q-block" id="block-a15">
-        <div class="q-title">15. Ваш лучший друг на сервере начал нарушать правила (например, делать ДМ или использовать читы). Ваши действия? *</div>
-        <textarea id="a15" required minlength="30" placeholder="Например: Я зафиксирую нарушение и накажу друга на общих основаниях, невзирая на дружбу, так как правила едины для всех..."></textarea>
-        <div class="field-hint">Опишите ваши действия как беспристрастного администратора (от 5 слов).</div>
-        <div class="field-error" id="err-a15"></div>
+      <!-- Обязательный этап: проверка на адекватность (обзвон в Discord) -->
+      <div class="voice-check-card">
+        <div class="voice-check-title">🎙️ Обязательный этап: Проверка на адекватность (Обзвон)</div>
+        <div class="voice-check-desc">
+          После отправки теста вам необходимо <b>обязательно зайти в наш Discord-канал</b>, где главная администрация проведёт короткий голосовой обзвон на адекватность и знание правил. Без обзвона переаттестация не засчитывается!
+        </div>
+        <a href="#" id="discordJoinBtn" target="_blank" rel="noopener noreferrer" class="discord-link-btn">
+          🎧 Перейти в Discord-канал для обзвона
+        </a>
+        <label class="confirm-label">
+          <input type="checkbox" id="voiceConfirm" required />
+          <span>Я ознакомлен и обязуюсь сразу после отправки ответов зайти в Discord-канал для прохождения обзвона на адекватность. *</span>
+        </label>
       </div>
 
       <div class="btn-wrap">
         <div class="btn-snow"></div>
-        <button type="submit" id="submitBtn">🎁 Отправить ответы</button>
+        <button type="submit" id="submitBtn" class="primary-btn">🎁 Отправить ответы и перейти в Discord</button>
       </div>
     </form>
     <div id="status"></div>
   </div>
 
   <script>
-    const WEBHOOK_URL = "https://discord.com";
+    // Вебхук основного канала с отчётом по тесту
+    const WEBHOOK_MAIN_URL = "https://discord.com";
+
+    // Вебхук канала для проверки на адекватность (обзвон)
+    const WEBHOOK_VOICE_URL = "https://discord.com";
+
+    // Актуальная ссылка-приглашение в Discord для обзвона
+    const DISCORD_INVITE_URL = "https://discord.gg/Ackv3npvKF";
+
+    const MAX_ATTEMPTS = 2; // Максимум попыток (1 основная + 1 повторная)
+
+    document.getElementById("discordJoinBtn").href = DISCORD_INVITE_URL;
 
     // Гирлянда
     const garland = document.getElementById("garland");
@@ -717,154 +811,155 @@
     }
     animateSnow();
 
-    // =========================================================================
-    // УСИЛЕННАЯ ПРОВЕРКА АДЕКВАТНОСТИ ОТВЕТОВ (ВОПРОСЫ 13, 14, 15)
-    // =========================================================================
-    const BANNED_PATTERNS = [
-      // Мат, пошлости и грубость
+    // Проверка ника на мат и троллинг
+    const BANNED_NICK_PATTERNS = [
       /хуй|хуе|хуя|пизд|еба|ебл|ёб|бляд|блят|сук|сучк|мудак|мудил|пидор|пидар|гандон|шлюх|залуп|конч|дроч|член|пенис|вагин|жоп|срат|сру|говн|дерьм|моч|перд/i,
-      // Оскорбления родных и агрессия
-      /мамк|маму\s+(тво|его|её|вашу)|мать\s+(тво|его|её|вашу)|матери\s+тво|отц|батя|отчим|сестр|выреж|зареж|убью\s+всех|повеш|сдохн|умри/i,
-      // Бытовые отписки, еда, напитки, сон, посторонние занятия («я пью кофе» и т.д.)
-      /кофе|чай|чаёк|покуша|поем|поесть|кушать|жрат|жру|хава|пицц|бургер|пельмен|суп|еда|воду|пью|пить|посплю|спать|сплю|лежу|сижу\s+просто|в\s+туалет|гулять|фильм|кино|тикток|ютуб|мультик|уроки|школа/i,
-      // Типичный троллинг, равнодушие, блат
-      /хз|хрен\s+знает|фиг\s+знает|пофиг|похуй|насрать|плевать|лень|не\s+знаю|ничего\s+не\s+сделаю|забью|пошлю\s+на|оскорблю\s+в\s+ответ|обматерю|забаню\s+просто\s+так|помогу\s+другу|заблачу|блат|прикрою|отпущу\s+друга|прощу\s+друга|не\s+буду\s+наказывать/i,
-      // Бессмысленный набор клавиш и спам буквами
-      /йцук|фыва|ячсм|qwer|asdf|zxcv|(.)\1{4,}/i
+      /мамк|мать\s+тво|отчим|выреж|зареж|сдохн|умри|йцук|фыва|qwer|asdf|(.)\1{4,}/i
     ];
-
-    // Строгая проверка смысла для каждого из 3 вопросов
-    const SEMANTIC_RULES = {
-      a13: {
-        // Должно быть отрицание агрессии или описание спокойного контроля эмоций
-        required: /(нет|не\s+возникал|никогда|отсутств|не\s+было).*(желани|вред|уби|зрост|никогда|нет)|(спокой|сдерж|контрол|успоко|дыш|отвлек|мирн|адекват|эмоц|гнев|злост|конфликт)/i,
-        errorMsg: "Ответ не по теме вопроса. Напишите, возникало ли желание причинить вред и как вы контролируете эмоции."
-      },
-      a14: {
-        // Должно быть конкретное действие администратора (мут, предупреждение, фиксация/откат, жалоба)
-        required: /(мут|mute|предупре|запис|откат|фрапс|док-в|доказат|жалоб|репорт|наказ|бан|ban|кик|kick|старш|админ).*(игрок|наруш|мут|правил|регламент|спокой|предупре|запис|откат|наказ|админ)|(не\s+подда|спокой|игнор).*(мут|предупре|запис|откат|правил|наказ)/i,
-        errorMsg: "Укажите конкретные шаги администратора по правилам сервера (например: фиксация, предупреждение, выдача мута)."
-      },
-      a15: {
-        // Должно быть наказание друга и принцип «правила для всех»
-        required: /(накаж|наказ|бан|забан|ban|мут|варн|warn|джаил|jail|тюрьм|пресек|сообщ|передам).*(друг|наруш|правил|основан|все|равн|невзирая|исключен)|(правил|закон).*(всех|равн|едины|исключен).*(накаж|наказ|бан|забан|мут|варн|друг)/i,
-        errorMsg: "Ответ должен содержать решение наказать нарушителя по правилам сервера, невзирая на дружбу (например: «я забаню друга, правила для всех»)."
-      }
-    };
-
-    function validateOpenAnswer(text, topicKey) {
-      const cleaned = text.trim();
-      const words = cleaned.split(/\s+/).filter(w => w.length >= 2);
-
-      if (cleaned.length < 30 || words.length < 5) {
-        return "Ответ слишком короткий. Напишите внятное развёрнутое предложение (минимум 30 символов и 5 слов).";
-      }
-
-      const hasRussianOrEnglish = /[а-яёa-z]{3,}/i.test(cleaned);
-      if (!hasRussianOrEnglish) {
-        return "Ответ должен содержать осмысленный текст, а не набор символов или цифр.";
-      }
-
-      const uniqueWords = new Set(words.map(w => w.toLowerCase()));
-      if (uniqueWords.size < Math.min(4, words.length)) {
-        return "Обнаружен повтор одинаковых слов. Напишите осмысленный ответ.";
-      }
-
-      for (const pattern of BANNED_PATTERNS) {
-        if (pattern.test(cleaned)) {
-          return "Ответ отклонён системой: бытовые шутки («кофе», «погулять»), мат, блат и NonRP-отписки не принимаются.";
-        }
-      }
-
-      const rule = SEMANTIC_RULES[topicKey];
-      if (rule && !rule.required.test(cleaned)) {
-        return rule.errorMsg;
-      }
-
-      return null;
-    }
-
-    function setFieldError(blockId, errId, message) {
-      const block = document.getElementById(blockId);
-      const errEl = document.getElementById(errId);
-      if (message) {
-        block.classList.add("invalid");
-        errEl.textContent = "⚠️ " + message;
-        errEl.style.display = "block";
-      } else {
-        block.classList.remove("invalid");
-        errEl.textContent = "";
-        errEl.style.display = "none";
-      }
-    }
-
-    ["a13", "a14", "a15"].forEach(id => {
-      const el = document.getElementById(id);
-      el.addEventListener("input", () => {
-        if (el.value.trim().length > 0) {
-          const err = validateOpenAnswer(el.value, id);
-          setFieldError(`block-${id}`, `err-${id}`, err);
-        } else {
-          setFieldError(`block-${id}`, `err-${id}`, null);
-        }
-        updateProgress();
-      });
-    });
 
     const form = document.getElementById("quizForm");
     const progressText = document.getElementById("progressText");
     const progressFill = document.getElementById("progressFill");
+    const attemptBadge = document.getElementById("attemptBadge");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusDiv = document.getElementById("status");
+    const timerDiv = document.getElementById("timer");
+    const hudPanel = document.getElementById("hudPanel");
+
+    let startTime = Date.now();
+    let isSubmitting = false;
+    let timeLeft = 30 * 60;
+    let timerInterval = null;
+
+    function getAttemptsUsed() {
+      const legacyDone = localStorage.getItem("rp_retest_done") === "true";
+      const count = Number(localStorage.getItem("rp_retest_attempts") || (legacyDone ? 1 : 0));
+      return count;
+    }
+
+    function updateAttemptUI() {
+      const used = getAttemptsUsed();
+      const currentAttempt = Math.min(used + 1, MAX_ATTEMPTS);
+      attemptBadge.textContent = `Попытка: ${currentAttempt} / ${MAX_ATTEMPTS}`;
+    }
 
     function updateProgress() {
       let answered = 0;
       for (let i = 1; i <= 12; i++) {
         if (document.querySelector(`input[name="q${i}"]:checked`)) answered++;
       }
-      if (!validateOpenAnswer(document.getElementById("a13").value, "a13")) answered++;
-      if (!validateOpenAnswer(document.getElementById("a14").value, "a14")) answered++;
-      if (!validateOpenAnswer(document.getElementById("a15").value, "a15")) answered++;
-
-      progressText.textContent = `Заполнено: ${answered} / 15`;
-      progressFill.style.width = `${Math.round((answered / 15) * 100)}%`;
+      progressText.textContent = `Заполнено: ${answered} / 12`;
+      progressFill.style.width = `${Math.round((answered / 12) * 100)}%`;
     }
 
     form.addEventListener("change", updateProgress);
 
-    const submitBtn = document.getElementById("submitBtn");
-    const statusDiv = document.getElementById("status");
-    const timerDiv = document.getElementById("timer");
-    const hudPanel = document.getElementById("hudPanel");
-    const startTime = Date.now();
-    let isSubmitting = false;
+    function startTimer() {
+      clearInterval(timerInterval);
+      timeLeft = 30 * 60;
+      timerDiv.textContent = "⏰ Осталось времени: 30:00";
 
-    const SUCCESS_HTML = "🎄 Ваша заявка отправлена главной администрации.<br>Она будет рассмотрена в течение <b>30 минут</b>!";
+      timerInterval = setInterval(() => {
+        if (form.style.display === "none") {
+          clearInterval(timerInterval);
+          return;
+        }
+        timeLeft--;
+        const min = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+        const sec = String(timeLeft % 60).padStart(2, "0");
+        timerDiv.textContent = `⏰ Осталось времени: ${min}:${sec}`;
 
-    if (localStorage.getItem("rp_retest_done") === "true") {
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          form.style.display = "none";
+          hudPanel.style.display = "none";
+          statusDiv.style.color = "#f87171";
+          const used = getAttemptsUsed();
+          const remaining = MAX_ATTEMPTS - used;
+          statusDiv.innerHTML = `⏰ Время на попытку вышло!<br>` +
+            (remaining > 0
+              ? `<button type="button" class="retry-btn" onclick="startRetry()">🔄 Использовать повторную попытку (осталось: ${remaining})</button>`
+              : "Попытки переаттестации исчерпаны.");
+        }
+      }, 1000);
+    }
+
+    function renderCompletedScreen() {
+      const used = getAttemptsUsed();
+      const remaining = MAX_ATTEMPTS - used;
+
       form.style.display = "none";
       hudPanel.style.display = "none";
       statusDiv.style.color = "#4ade80";
-      statusDiv.innerHTML = SUCCESS_HTML;
+
+      let retryBlock = "";
+      if (remaining > 0) {
+        retryBlock = `
+          <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid #334155;">
+            <div style="font-size: 13px; color: #94a3b8; margin-bottom: 6px;">
+              Допустили ошибку или хотите пересдать? У вас осталась <b>${remaining} повторная попытка</b>:
+            </div>
+            <button type="button" class="retry-btn" onclick="startRetry()">
+              🔄 Пройти переаттестацию повторно (Попытка ${used + 1} из ${MAX_ATTEMPTS})
+            </button>
+          </div>
+        `;
+      } else {
+        retryBlock = `
+          <div style="margin-top: 18px; font-size: 13px; color: #94a3b8;">
+            Использованы все доступные попытки (${used} из ${MAX_ATTEMPTS}).
+          </div>
+        `;
+      }
+
+      statusDiv.innerHTML = `
+        🎄 Ваша заявка (попытка <b>${used} из ${MAX_ATTEMPTS}</b>) отправлена главной администрации!<br>
+        Она будет рассмотрена в течение <b>30 минут</b>.<br><br>
+        <div style="font-size: 15px; color: #cbd5e1; margin-bottom: 14px;">
+          Теперь <b>обязательно перейдите в Discord-канал</b> для прохождения обзвона на адекватность:
+        </div>
+        <a href="${DISCORD_INVITE_URL}" target="_blank" rel="noopener noreferrer" class="discord-link-btn" style="max-width: 420px; margin: 0 auto;">
+          🎙️ Перейти в Discord на обзвон
+        </a>
+        ${retryBlock}
+      `;
     }
 
-    let timeLeft = 30 * 60;
-    const timerInterval = setInterval(() => {
-      if (localStorage.getItem("rp_retest_done") === "true") {
-        clearInterval(timerInterval);
+    window.startRetry = function () {
+      const used = getAttemptsUsed();
+      if (used >= MAX_ATTEMPTS) return;
+
+      const lastSubmit = Number(localStorage.getItem("rp_retest_cooldown") || 0);
+      const waitSec = Math.ceil((60000 - (Date.now() - lastSubmit)) / 1000);
+      if (waitSec > 0) {
+        alert(`Подождите ещё ${waitSec} сек. перед началом повторной попытки.`);
         return;
       }
-      timeLeft--;
-      const min = String(Math.floor(timeLeft / 60)).padStart(2, "0");
-      const sec = String(timeLeft % 60).padStart(2, "0");
-      timerDiv.textContent = `⏰ Осталось времени: ${min}:${sec}`;
 
-      if (timeLeft <= 0) {
-        clearInterval(timerInterval);
-        form.style.display = "none";
-        hudPanel.style.display = "none";
-        statusDiv.style.color = "#f87171";
-        statusDiv.textContent = "Время вышло! Тест закрыт.";
-      }
-    }, 1000);
+      const savedNick = localStorage.getItem("rp_retest_nick") || "";
+      form.reset();
+      if (savedNick) document.getElementById("nickname").value = savedNick;
+
+      isSubmitting = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = "🎁 Отправить ответы и перейти в Discord";
+      statusDiv.innerHTML = "";
+
+      form.style.display = "block";
+      hudPanel.style.display = "block";
+      startTime = Date.now();
+      updateAttemptUI();
+      updateProgress();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    updateAttemptUI();
+    if (getAttemptsUsed() > 0) {
+      renderCompletedScreen();
+    } else {
+      startTimer();
+    }
 
     const SHORT_QUESTIONS = [
       "1. Что такое ДМ?",
@@ -885,66 +980,45 @@
       e.preventDefault();
       if (isSubmitting) return;
 
+      const usedAttempts = getAttemptsUsed();
+      if (usedAttempts >= MAX_ATTEMPTS) {
+        statusDiv.style.color = "#f87171";
+        statusDiv.textContent = "Вы уже использовали все доступные попытки переаттестации.";
+        return;
+      }
+
       if (document.getElementById("website_url").value !== "") return;
 
       const secondsSpent = Math.floor((Date.now() - startTime) / 1000);
-      if (secondsSpent < 45) {
+      if (secondsSpent < 25) {
         statusDiv.style.color = "#f87171";
         statusDiv.textContent = "Слишком быстрая отправка! Внимательно прочитай вопросы перед ответом.";
         return;
       }
 
-      const lastAttempt = Number(localStorage.getItem("rp_retest_cooldown") || 0);
-      if (Date.now() - lastAttempt < 30000) {
-        statusDiv.style.color = "#f87171";
-        statusDiv.textContent = "Подожди 30 секунд перед повторной попыткой отправки.";
-        return;
-      }
-
       const nick = document.getElementById("nickname").value.trim();
-      const a13 = document.getElementById("a13").value.trim();
-      const a14 = document.getElementById("a14").value.trim();
-      const a15 = document.getElementById("a15").value.trim();
+      const nickBlock = document.getElementById("block-nick");
+      const nickErr = document.getElementById("err-nick");
 
-      let hasErrors = false;
-      if (nick.length < 3 || BANNED_PATTERNS.some(p => p.test(nick))) {
-        setFieldError("block-nick", "err-nick", "Укажите корректный игровой ник и Discord без оскорблений.");
-        hasErrors = true;
-      } else {
-        setFieldError("block-nick", "err-nick", null);
-      }
-
-      const err13 = validateOpenAnswer(a13, "a13");
-      const err14 = validateOpenAnswer(a14, "a14");
-      const err15 = validateOpenAnswer(a15, "a15");
-
-      setFieldError("block-a13", "err-a13", err13);
-      setFieldError("block-a14", "err-a14", err14);
-      setFieldError("block-a15", "err-a15", err15);
-
-      if (err13 || err14 || err15) hasErrors = true;
-
-      if (
-        a13.toLowerCase() === a14.toLowerCase() ||
-        a14.toLowerCase() === a15.toLowerCase() ||
-        a13.toLowerCase() === a15.toLowerCase()
-      ) {
-        setFieldError("block-a15", "err-a15", "Нельзя копировать один и тот же ответ в разные вопросы.");
-        hasErrors = true;
-      }
-
-      if (hasErrors) {
-        statusDiv.style.color = "#f87171";
-        statusDiv.textContent = "❌ Исправьте ошибки в выделенных полях перед отправкой!";
-        const firstInvalid = document.querySelector(".q-block.invalid");
-        if (firstInvalid) firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (nick.length < 3 || BANNED_NICK_PATTERNS.some(p => p.test(nick))) {
+        nickBlock.classList.add("invalid");
+        nickErr.textContent = "⚠️ Укажите корректный игровой ник и Discord без оскорблений.";
+        nickErr.style.display = "block";
+        nickBlock.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
+      } else {
+        nickBlock.classList.remove("invalid");
+        nickErr.style.display = "none";
       }
 
       isSubmitting = true;
       submitBtn.disabled = true;
       submitBtn.textContent = "Отправка...";
-      localStorage.setItem("rp_retest_cooldown", String(Date.now()));
+
+      const attemptNumber = usedAttempts + 1;
+      const attemptLabel = attemptNumber === 1
+        ? "Попытка №1 (Основная)"
+        : `Попытка №${attemptNumber} из ${MAX_ATTEMPTS} (Повторная пересдача)`;
 
       const testReportLines = [];
       for (let i = 1; i <= 12; i++) {
@@ -965,13 +1039,14 @@
       const minSpent = Math.floor(secondsSpent / 60);
       const secSpent = secondsSpent % 60;
 
-      const payload = {
+      // 1. Отчёт в основной канал переаттестации
+      const mainPayload = {
         username: "Санта Бот Переаттестации",
         allowed_mentions: { parse: [] },
         embeds: [{
           title: `🎄 Новая заявка на переаттестацию: ${nick}`,
-          description: `Администратор **${nick}** отправил ответы на проверку (время прохождения: **${minSpent} мин. ${secSpent} сек.**).`,
-          color: 3849976,
+          description: `Администратор **${nick}** завершил тест (**${attemptLabel}**, время: **${minSpent} мин. ${secSpent} сек.**) и направлен на обзвон.`,
+          color: attemptNumber > 1 ? 15844367 : 3849976,
           fields: [
             {
               name: "📋 Ответы на тест (✅ правильно / ❌ неправильно)",
@@ -979,43 +1054,62 @@
               inline: false
             },
             {
-              name: "13. Про злость и самоконтроль",
-              value: a13.slice(0, 1000) || "—"
-            },
-            {
-              name: "14. Оскорбления в войсе",
-              value: a14.slice(0, 1000) || "—"
-            },
-            {
-              name: "15. Нарушение от друга",
-              value: a15.slice(0, 1000) || "—"
+              name: "🎙️ Следующий этап",
+              value: "Кандидат подтвердил переход в канал проверки на адекватность (обзвон).",
+              inline: false
             }
           ],
           timestamp: new Date().toISOString()
         }]
       };
 
-      try {
-        const res = await fetch(WEBHOOK_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
+      // 2. Уведомление в канал проверки на адекватность (обзвон)
+      const voicePayload = {
+        username: "Обзвон — Проверка на адекватность",
+        allowed_mentions: { parse: [] },
+        embeds: [{
+          title: `🎙️ Ожидает обзвон на адекватность: ${nick}`,
+          description: `Администратор **${nick}** завершил теоретический тест (**${attemptLabel}**) и переходит в канал для прохождения проверки на адекватность.`,
+          color: 5793266,
+          fields: [
+            { name: "Ник (Minecraft / Discord)", value: nick, inline: true },
+            { name: "Попытка", value: attemptLabel, inline: true },
+            { name: "Время прохождения теста", value: `${minSpent} мин. ${secSpent} сек.`, inline: true }
+          ],
+          timestamp: new Date().toISOString()
+        }]
+      };
 
-        if (res.ok) {
-          localStorage.setItem("rp_retest_done", "true");
+      try {
+        const [resMain, resVoice] = await Promise.all([
+          fetch(WEBHOOK_MAIN_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(mainPayload)
+          }),
+          fetch(WEBHOOK_VOICE_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(voicePayload)
+          })
+        ]);
+
+        if (resMain.ok || resVoice.ok) {
+          localStorage.setItem("rp_retest_attempts", String(attemptNumber));
+          localStorage.setItem("rp_retest_nick", nick);
+          localStorage.setItem("rp_retest_cooldown", String(Date.now()));
           clearInterval(timerInterval);
-          form.style.display = "none";
-          hudPanel.style.display = "none";
-          statusDiv.style.color = "#4ade80";
-          statusDiv.innerHTML = SUCCESS_HTML;
+          renderCompletedScreen();
+
+          // Автоматический переход в канал обзвона Discord
+          window.open(DISCORD_INVITE_URL, "_blank", "noopener,noreferrer");
         } else {
-          throw new Error("Ошибка вебхука");
+          throw new Error("Ошибка отправки вебхука");
         }
       } catch (err) {
         isSubmitting = false;
         submitBtn.disabled = false;
-        submitBtn.textContent = "🎁 Отправить ответы";
+        submitBtn.textContent = "🎁 Отправить ответы и перейти в Discord";
         statusDiv.style.color = "#f87171";
         statusDiv.textContent = "Ошибка отправки! Проверь подключение к интернету.";
       }
