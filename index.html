@@ -71,8 +71,8 @@
       background-repeat: repeat-x;
       background-position: bottom;
       background-size: 480px 130px;
-      opacity: 0.55;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 480 130'%3E%3Cpath d='M0 130V95h40V80h60v15h80V75h50v20h90V85h70v10h90v35z' fill='%2308101e'/%3E%3Cpath d='M45 95L65 45l20 50zm15-25L75 25l15 45zm120 25l22-55 22 55zm140 0l18-48 18 48zm85 0l25-62 25 62z' fill='%230b172a'/%3E%3Cpath d='M65 45l-8 20h16zm137-5l-9 22h18zm136 7l-7 18h14zm92-14l-10 24h20z' fill='%23cbd5e1' opacity='0.45'/%3E%3C/svg%3E");
+      opacity: 0.65;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 480 130'%3E%3Cpath d='M0 130V95h40V80h60v15h80V75h50v20h90V85h70v10h90v35z' fill='%2308101e'/%3E%3Cpath d='M45 95L65 45l20 50zm15-25L75 25l15 45zm120 25l22-55 22 55zm140 0l18-48 18 48zm85 0l25-62 25 62z' fill='%230b172a'/%3E%3Cpath d='M65 45l-8 20h16zm137-5l-9 22h18zm136 7l-7 18h14zm92-14l-10 24h20z' fill='%23cbd5e1' opacity='0.5'/%3E%3C/svg%3E");
     }
 
     /* Контейнер для левитации 3D-блока */
@@ -81,7 +81,7 @@
       width: 64px;
       height: 64px;
       animation: floatBob ease-in-out infinite alternate;
-      opacity: 0.78;
+      opacity: 0.88;
     }
 
     @keyframes floatBob {
@@ -107,10 +107,11 @@
       position: absolute;
       width: 64px;
       height: 64px;
-      background-size: cover;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
       image-rendering: pixelated;
-      border: 1px solid rgba(0, 0, 0, 0.35);
-      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.35);
     }
 
     .front  { transform: rotateY(0deg) translateZ(32px); }
@@ -122,35 +123,43 @@
 
     /* Текстура 1: Заснеженный дёрн */
     .cube-snowgrass .top {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23f8fafc'/%3E%3Cpath d='M1 1h2v1H1zm4 2h2v1H5zM2 5h2v2H2zm4 1h1v1H6z' fill='%23e2e8f0'/%3E%3C/svg%3E");
+      background-color: #f8fafc;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23f8fafc'/%3E%3Cpath d='M1 1h2v1H1zm4 2h2v1H5zM2 5h2v2H2zm4 1h1v1H6z' fill='%23cbd5e1'/%3E%3C/svg%3E");
     }
     .cube-snowgrass .front, .cube-snowgrass .back, .cube-snowgrass .left, .cube-snowgrass .right {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%2378553a'/%3E%3Cpath d='M1 4h1v1H1zm3 1h2v1H4zm2 2h1v1H6zM2 6h1v1H2z' fill='%235c4028'/%3E%3Cpath d='M0 0h8v2H7v1H6V2H4v1H3V2H1v1H0z' fill='%23f8fafc'/%3E%3C/svg%3E");
+      background-color: #78553a;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%2378553a'/%3E%3Cpath d='M1 4h1v1H1zm3 1h2v1H4zm2 2h1v1H6zM2 6h1v1H2z' fill='%23523824'/%3E%3Cpath d='M0 0h8v2H7v1H6V2H4v1H3V2H1v1H0z' fill='%23f8fafc'/%3E%3C/svg%3E");
     }
     .cube-snowgrass .bottom {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%2378553a'/%3E%3Cpath d='M1 1h2v2H1zm4 3h2v2H5z' fill='%235c4028'/%3E%3C/svg%3E");
+      background-color: #78553a;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%2378553a'/%3E%3Cpath d='M1 1h2v2H1zm4 3h2v2H5z' fill='%23523824'/%3E%3C/svg%3E");
     }
 
     /* Текстура 2: Новогодний подарочный сундук */
     .cube-gift .top, .cube-gift .bottom {
+      background-color: #dc2626;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23dc2626'/%3E%3Cpath d='M3 0h2v8H3zM0 3h8v2H0z' fill='%23facc15'/%3E%3Crect x='3' y='3' width='2' height='2' fill='%23fef08a'/%3E%3C/svg%3E");
     }
     .cube-gift .back, .cube-gift .left, .cube-gift .right {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23dc2626'/%3E%3Crect x='0' y='0' width='8' height='8' fill='none' stroke='%23991b1b' stroke-width='1'/%3E%3Cpath d='M3 0h2v8H3z' fill='%23facc15'/%3E%3C/svg%3E");
+      background-color: #dc2626;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23dc2626'/%3E%3Cpath d='M0 0h8v1H0zm0 7h8v1H0zM0 0h1v8H0zm7 0h1v8H7z' fill='%23991b1b'/%3E%3Cpath d='M3 0h2v8H3z' fill='%23facc15'/%3E%3C/svg%3E");
     }
     .cube-gift .front {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23dc2626'/%3E%3Crect x='0' y='0' width='8' height='8' fill='none' stroke='%23991b1b' stroke-width='1'/%3E%3Cpath d='M3 0h2v8H3z' fill='%23facc15'/%3E%3Crect x='3' y='2' width='2' height='2' fill='%23e2e8f0'/%3E%3C/svg%3E");
+      background-color: #dc2626;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23dc2626'/%3E%3Cpath d='M0 0h8v1H0zm0 7h8v1H0zM0 0h1v8H0zm7 0h1v8H7z' fill='%23991b1b'/%3E%3Cpath d='M3 0h2v8H3z' fill='%23facc15'/%3E%3Crect x='3' y='2' width='2' height='2' fill='%23f8fafc'/%3E%3C/svg%3E");
     }
 
     /* Текстура 3: Алмазная руда */
     .cube-diamond .face {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%2364748b'/%3E%3Cpath d='M0 1h3v1H0zm4 3h4v1H4zM1 6h3v1H1z' fill='%23475569'/%3E%3Cpath d='M2 1h2v1H2zM1 3h1v2H1zm4 1h2v2H5zM3 6h2v1H3z' fill='%2338bdf8'/%3E%3Cpath d='M2 1h1v1H2zm3 3h1v1H5z' fill='%23bae6fd'/%3E%3C/svg%3E");
+      background-color: #64748b;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%2364748b'/%3E%3Cpath d='M0 1h3v1H0zm4 3h4v1H4zM1 6h3v1H1z' fill='%23475569'/%3E%3Cpath d='M2 1h2v1H2zM1 3h1v2H1zm4 1h2v2H5zM3 6h2v1H3z' fill='%2338bdf8'/%3E%3Cpath d='M2 1h1v1H2zm3 3h1v1H5z' fill='%23e0f2fe'/%3E%3C/svg%3E");
     }
 
     /* Текстура 4: Светокамень (Glowstone) */
     .cube-glowstone .face {
+      background-color: #b45309;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23b45309'/%3E%3Cpath d='M1 1h2v2H1zm4 0h2v2H5zM2 4h4v3H2z' fill='%23f59e0b'/%3E%3Cpath d='M1 1h1v1H1zm4 1h1v1H5zM3 4h2v2H3z' fill='%23fef08a'/%3E%3C/svg%3E");
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.35);
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.45);
     }
 
     /* Основной контейнер */
@@ -552,8 +561,7 @@
   </div>
 
   <script>
-    // ВСТАВЬ СЮДА НОВЫЙ ВЕБХУК ПОСЛЕ ПЕРЕСОЗДАНИЯ В DISCORD
-    const WEBHOOK_URL = "https://discord.com";
+    const WEBHOOK_URL = "https://discord.com/api/webhooks/1584107043013533756/hKTR_k43848rZRlylphjBHr0bGpXaa-DkfLX3P-uVtQHaOIoPW2fu7g92zzOwkm9BgnA";
 
     // Гирлянда
     const garland = document.getElementById("garland");
@@ -649,7 +657,6 @@
       snowflakes.push(createFlake(true));
     }
 
-    // Падающие звёзды на фоне неба
     const shootingStars = [];
     function spawnShootingStar() {
       shootingStars.push({
@@ -690,7 +697,6 @@
     function animateSnow() {
       ctx.clearRect(0, 0, width, height);
 
-      // Редкие падающие звёзды
       if (Math.random() < 0.004 && shootingStars.length < 2) {
         spawnShootingStar();
       }
@@ -724,7 +730,6 @@
         const f = snowflakes[i];
         f.phase += f.swayFreq;
 
-        // Реакция на курсор мыши (мягкое отталкивание)
         const dx = f.x - mouse.x;
         const dy = f.y - mouse.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
