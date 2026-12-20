@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Переаттестация администрации — BlaideMC RP</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body {
+      background: #121417;
+      color: #e4e6eb;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      max-width: 720px;
+      width: 100%;
+      background: #1c1f24;
+      padding: 28px;
+      border-radius: 14px;
+      border: 1px solid #2e333b;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    h1 { margin-top: 0; color: #4ade80; font-size: 26px; }
+    h2 { color: #60a5fa; font-size: 19px; margin-top: 28px; border-bottom: 1px solid #2e333b; padding-bottom: 6px; }
+    .info { background: #252930; padding: 14px; border-radius: 8px; font-size: 14px; line-height: 1.5; margin-bottom: 20px; }
+    .timer {
+      position: sticky; top: 10px; z-index: 10;
+      background: #252930; border: 1px solid #4ade80; color: #4ade80;
+      padding: 10px 16px; border-radius: 8px; font-weight: bold;
+      text-align: center; margin-bottom: 20px;
+    }
+    .q-block { background: #23272e; padding: 16px; border-radius: 10px; margin-bottom: 16px; }
+    .q-title { font-weight: 600; margin-bottom: 10px; }
+    label.opt {
+      display: block; padding: 8px 10px; margin: 5px 0;
+      background: #1c1f24; border-radius: 6px; cursor: pointer;
+      transition: 0.15s;
+    }
+    label.opt:hover { background: #2c313a; }
+    input[type="text"], textarea {
+      width: 100%; padding: 10px; border-radius: 8px;
+      border: 1px solid #3a404a; background: #16181c; color: #fff;
+      font-size: 15px; margin-top: 6px;
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    button {
+      width: 100%; padding: 14px; background: #22c55e; color: #0b140d;
+      font-size: 16px; font-weight: bold; border: none; border-radius: 10px;
+      cursor: pointer; margin-top: 15px; transition: 0.2s;
+    }
+    button:hover { background: #16a34a; }
+    button:disabled { background: #555; cursor: not-allowed; }
+    #status { margin-top: 16px; text-align: center; font-weight: bold; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Переаттестация администрации</h1>
+    <div class="info">
+      Для прохождения нужно набрать <b>минимум 9 из 12 баллов</b> в тесте и честно ответить на 3 вопроса в конце.<br>
+      На прохождение даётся <b>15 минут</b>. Повторная отправка заблокирована.
+    </div>
+
+    <div class="timer" id="timer">Осталось времени: 15:00</div>
+
+    <form id="quizForm">
+      <div class="q-block">
+        <div class="q-title">Твой ник в Minecraft и Discord: *</div>
+        <input type="text" id="nickname" required placeholder="Например: Steve / steve#1234" />
+      </div>
+
+      <h2>Часть 1. Лёгкие РП-термины</h2>
+
+      <div class="q-block">
+        <div class="q-title">1. Что такое ДМ?</div>
+        <label class="opt"><input type="radio" name="q1" value="0" required> Убийство с помощью машины</label>
+        <label class="opt"><input type="radio" name="q1" value="1"> Убийство или драка без причины</label>
+        <label class="opt"><input type="radio" name="q1" value="0"> Убийство своего напарника</label>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">2. Игрок специально переехал другого игрока на транспорте. Какое это нарушение?</div>
+        <label class="opt"><input type="radio" name="q2" value="0" required> ДМ</label>
+        <label class="opt"><input type="radio" name="q2" value="1"> ДБ (убийство/наезд транспортом)</label>
+        <label class="opt"><input type="radio" name="q2" value="0"> СК</label>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">3. Полицейский застрелил своего же напарника из полиции. Что это?</div>
+        <label class="opt"><input type="radio" name="q3" value="1" required> ТК (убийство своих)</label>
+        <label class="opt"><input type="radio" name="q3" value="0"> РК</label>
+        <label class="opt"><input type="radio" name="q3" value="0"> ПГ</label>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">4. Игрок стоит прямо на спавне и сразу бьёт всех, кто заходит в игру или возрождается. Как это называется?</div>
+        <label class="opt"><input type="radio" name="q4" value="0" required> МГ</label>
+        <label class="opt"><input type="radio" name="q4" value="1"> СК (убийство на спавне)</label>
+        <label class="opt"><input type="radio" name="q4" value="0"> ЗЗ</label>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">5. Игрок написал в обычный игровой чат: «Меня мама кушать зовёт, да и у меня вообще Майнкрафт завис». Что он нарушил?</div>
+        <label class="opt"><input type="radio" name="q5" value="0" required> ПГ</label>
+        <label class="opt"><input type="radio" name="q5" value="1"> МГ (слова из реальной жизни в игровом чате)</label>
+        <label class="opt"><input type="radio" name="q5" value="0"> ДБ</label>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">6. На игрока наставили оружие трое вооружённых бандитов, а он с голыми кулаками полез на всех троих драться. Что это?</div>
+        <label class="opt"><input type="radio" name="q6" value="1" required> ПГ (строить из себя бессмертного супергероя)</label>
+        <label class="opt"><input type="radio" name="q6" value="0"> ТК</label>
+        <label class="opt"><input type="radio" name="q6" value="0"> РК</label>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">7. Игрока убили, он возродился и сразу прибежал обратно на то же место, чтобы отомстить убийце. Какое правило нарушено?</div>
+        <label class="opt"><input type="radio" name="q7" value="0" required> ДМ</label>
+        <label class="opt"><input type="radio" name="q7" value="1"> РК (возвращение на место смерти ради мести)</label>
+        <label class="opt"><input type="radio" name="q7" value="0"> СК</label>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">8. Полиция начала надевать наручники на нарушителя, а он просто вышел из игры, чтобы не сесть в тюрьму. Что это?</div>
+        <label class="opt"><input type="radio" name="q8" value="1" required> Уход от РП / Офф от ареста</label>
+        <label class="opt"><input type="radio" name="q8" value="0"> МГ</label>
+        <label class="opt"><input type="radio" name="q8" value="0"> ЗЗ</label>
+      </div>
+
+      <h2>Часть 2. Команды Майнкрафта</h2>
+
+      <div class="q-block">
+        <div class="q-title">9. Какой командой выдать игроку Steve 5 алмазов?</div>
+        <label class="opt"><input type="radio" name="q9" value="1" required> /give Steve minecraft:diamond 5</label>
+        <label class="opt"><input type="radio" name="q9" value="0"> /item give Steve diamond 5</label>
+        <label class="opt"><input type="radio" name="q9" value="0"> /add Steve diamond 5</label>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">10. Как телепортироваться самому к игроку Alex?</div>
+        <label class="opt"><input type="radio" name="q10" value="1" required> /tp @s Alex</label>
+        <label class="opt"><input type="radio" name="q10" value="0"> /tp Alex @s</label>
+        <label class="opt"><input type="radio" name="q10" value="0"> /goto Alex</label>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">11. Какой командой можно навсегда заблокировать читера на сервере?</div>
+        <label class="opt"><input type="radio" name="q11" value="0" required> /kick</label>
+        <label class="opt"><input type="radio" name="q11" value="1"> /ban</label>
+        <label class="opt"><input type="radio" name="q11" value="0"> /mute</label>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">12. Как включить режим наблюдателя, чтобы незаметно проследить за игроком?</div>
+        <label class="opt"><input type="radio" name="q12" value="0" required> /gamemode invisible</label>
+        <label class="opt"><input type="radio" name="q12" value="1"> /gamemode spectator</label>
+        <label class="opt"><input type="radio" name="q12" value="0"> /vanish</label>
+      </div>
+
+      <h2>Часть 3. Проверка на адекватность</h2>
+
+      <div class="q-block">
+        <div class="q-title">13. Возникало ли у вас когда-нибудь желание причинить кому-то вред или «убить» человека в реальной жизни из-за злости? Как вы обычно справляетесь с гневом? *</div>
+        <textarea id="a13" required placeholder="Напиши развёрнутый ответ..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">14. Игрок в голосовом чате матерится, оскорбляет вас и выводит на эмоции. Что вы сделаете по шагам? *</div>
+        <textarea id="a14" required placeholder="Напиши развёрнутый ответ..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">15. Ваш лучший друг на сервере начал нарушать правила (например, делать ДМ или использовать читы). Ваши действия? *</div>
+        <textarea id="a15" required placeholder="Напиши развёрнутый ответ..."></textarea>
+      </div>
+
+      <button type="submit" id="submitBtn">Отправить ответы</button>
+    </form>
+    <div id="status"></div>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = "https://discord.com/api/webhooks/1584107043013533756/hKTR_k43848rZRlylphjBHr0bGpXaa-DkfLX3P-uVtQHaOIoPW2fu7g92zzOwkm9BgnA";
+
+    const form = document.getElementById("quizForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusDiv = document.getElementById("status");
+    const timerDiv = document.getElementById("timer");
+
+    if (localStorage.getItem("rp_retest_done") === "true") {
+      form.style.display = "none";
+      timerDiv.style.display = "none";
+      statusDiv.style.color = "#4ade80";
+      statusDiv.textContent = "Ты уже отправил ответы на переаттестацию. Ожидай проверки!";
+    }
+
+    let timeLeft = 15 * 60;
+    const timerInterval = setInterval(() => {
+      if (localStorage.getItem("rp_retest_done") === "true") {
+        clearInterval(timerInterval);
+        return;
+      }
+      timeLeft--;
+      const min = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+      const sec = String(timeLeft % 60).padStart(2, "0");
+      timerDiv.textContent = `Осталось времени: ${min}:${sec}`;
+
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        form.style.display = "none";
+        timerDiv.style.display = "none";
+        statusDiv.style.color = "#f87171";
+        statusDiv.textContent = "Время вышло! Тест закрыт.";
+      }
+    }, 1000);
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Отправка...";
+
+      let score = 0;
+      for (let i = 1; i <= 12; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected) score += Number(selected.value);
+      }
+
+      const nick = document.getElementById("nickname").value.trim();
+      const a13 = document.getElementById("a13").value.trim();
+      const a14 = document.getElementById("a14").value.trim();
+      const a15 = document.getElementById("a15").value.trim();
+      const passed = score >= 9 ? "✅ СДАЛ ТЕОРИЮ" : "❌ НЕ СДАЛ ТЕОРИЮ";
+
+      const payload = {
+        username: "Бот Переаттестации",
+        embeds: [{
+          title: `Новая заявка: ${nick}`,
+          color: score >= 9 ? 3066993 : 15158332,
+          fields: [
+            { name: "Баллы за тест", value: `**${score} / 12** (${passed})`, inline: false },
+            { name: "13. Про злость и самоконтроль", value: a13.slice(0, 1000) || "—" },
+            { name: "14. Оскорбления в войсе", value: a14.slice(0, 1000) || "—" },
+            { name: "15. Нарушение от друга", value: a15.slice(0, 1000) || "—" }
+          ],
+          timestamp: new Date().toISOString()
+        }]
+      };
+
+      try {
+        const res = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          localStorage.setItem("rp_retest_done", "true");
+          clearInterval(timerInterval);
+          form.style.display = "none";
+          timerDiv.style.display = "none";
+          statusDiv.style.color = "#4ade80";
+          statusDiv.textContent = `Готово! Твой результат за тест: ${score} из 12. Ответы отправлены главной администрации.`;
+        } else {
+          throw new Error("Ошибка вебхука");
+        }
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Отправить ответы";
+        statusDiv.style.color = "#f87171";
+        statusDiv.textContent = "Ошибка отправки! Проверь подключение к интернету.";
+      }
+    });
+  </script>
+</body>
+</html>
